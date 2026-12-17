@@ -1,0 +1,25 @@
+{
+  "title": "Learn skills. Earn income. — Online Courses & Live Zoom Classes",
+  "description": "Practical online courses in Bangla: recorded video lessons and live Zoom batches in freelancing, design, marketing and development. Enroll on WhatsApp in minutes.",
+  "canonical": null,
+  "robots": {
+    "index": true,
+    "follow": true
+  },
+  "image": null,
+  "imageAlt": null,
+  "og": {
+    "title": null,
+    "description": null,
+    "type": "website"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": null,
+    "description": null
+  },
+  "schema": null,
+  "head": [
+    "<meta name=\"theme-color\" content=\"#050814\">"
+  ]
+}

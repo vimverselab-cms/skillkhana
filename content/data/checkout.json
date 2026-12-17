@@ -1,0 +1,87 @@
+{
+  "text1": "Your bag is empty",
+  "text2": "Add a course to your bag first — then come back here to send your enrollment on WhatsApp.",
+  "link1": {
+    "text": "Browse courses",
+    "href": "/#courses",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "link2": {
+    "text": "Back home",
+    "href": "/",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "link3": {
+    "text": "Home",
+    "href": "/",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "link4": {
+    "text": "Courses",
+    "href": "/#courses",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "text3": "Enrollment",
+  "text4": "Almost there",
+  "text5": "Complete your",
+  "text6": "enrollment",
+  "text7": "Fill in your details and send the request on WhatsApp. We confirm payment personally and share your access link — usually within a few hours during working time.",
+  "text8": "Student details",
+  "text9": "Saved on this device for next time",
+  "text10": "Full name",
+  "text11": "WhatsApp number",
+  "text12": "Email",
+  "text13": "(optional)",
+  "text14": "Note",
+  "text15": "(optional)",
+  "text16": "No need to write your payment details here — we will send those on WhatsApp.",
+  "text17": "Your details were restored from this device",
+  "text18": "Clear saved details",
+  "text19": "Order summary",
+  "text20": "Payment via bKash / Nagad / bank will be confirmed on WhatsApp.",
+  "text21": "Confirm Enrollment on WhatsApp",
+  "link5": {
+    "text": "Add another course",
+    "href": "/#courses",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "text22": "No card needed. Payment is arranged directly with us on WhatsApp.",
+  "text23": "Preview the WhatsApp message we will send",
+  "text24": "Enrollment request sent!",
+  "text25": "Thanks",
+  "text26": "— your order summary for",
+  "text27": "has been prepared for WhatsApp. If the chat did not open automatically, use the button below.",
+  "text28": "1",
+  "text29": "Send the message",
+  "text30": "Open WhatsApp and hit send. Your course list, batch choice and total are already in the message.",
+  "text31": "2",
+  "text32": "Confirm payment",
+  "text33": "We reply with bKash / Nagad / bank details. Send the payment screenshot once done.",
+  "text34": "3",
+  "text35": "Get your access",
+  "text36": "We share your private video link, the Zoom link for each live class, and the WhatsApp group invite.",
+  "link6": {
+    "text": "Open WhatsApp",
+    "href": "#",
+    "target": "_blank",
+    "rel": "noopener",
+    "title": null
+  },
+  "link7": {
+    "text": "Browse more courses",
+    "href": "/#courses",
+    "target": null,
+    "rel": null,
+    "title": null
+  }
+}

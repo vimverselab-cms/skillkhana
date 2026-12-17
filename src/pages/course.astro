@@ -1,0 +1,64 @@
+---
+// Migrated from course.html. Texts, links and images live in content/data/course.json.
+import data from '../../content/data/course.json';
+import { createCms } from '../cms/attrs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const cms = createCms(data);
+---
+
+<BaseLayout
+  file="content/data/course.json"
+  theme={{
+    lang: "en",
+    htmlAttrs: {},
+    bodyAttrs: {},
+    styles: ["https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap","/assets/css/style.css","/theme-bridge.css"],
+  }}
+>
+  <Fragment slot="head">
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline>
+    tailwind.config = { corePlugins: { preflight: false } };
+  </script>
+    <script is:inline src="https://unpkg.com/lucide@latest"></script>
+  </Fragment>
+
+
+  <div id="site-nav"></div>
+
+  <main id="courseMain">
+    
+    <div class="shell" style="padding-top:calc(var(--nav-h) + 60px);">
+      <div class="skeleton-line" style="height:26px;width:40%;background:rgba(255,255,255,.06);border-radius:8px;margin-bottom:22px;"></div>
+      <div style="display:grid;grid-template-columns:1fr 340px;gap:30px;">
+        <div style="height:420px;background:rgba(255,255,255,.04);border-radius:26px;"></div>
+        <div style="height:300px;background:rgba(255,255,255,.04);border-radius:26px;"></div>
+      </div>
+    </div>
+  </main>
+
+  <section class="section" id="related" data-related-section="">
+    <div class="shell">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow"><i data-lucide="layers"></i><span {...cms.field('text1', 'text')}>{cms.text('text1')}</span></span>
+          <h2 class="section-title"><span {...cms.field('text2', 'text')}>{cms.text('text2')}</span> <span {...cms.field('text3', 'text', { class: "text-gradient" })}>{cms.text('text3')}</span></h2>
+        </div>
+        <a {...cms.field('link1', 'link', { class: "btn btn-ghost btn-sm" })}><i data-lucide="arrow-right"></i><span data-cms-text>{cms.text('link1.text')}</span></a>
+      </div>
+      <div class="course-grid" id="relatedGrid"></div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script is:inline src="/assets/js/config.js"></script>
+  <script is:inline src="/assets/js/courses.js"></script>
+  <script is:inline src="/assets/js/cart.js"></script>
+  <script is:inline src="/assets/js/app.js"></script>
+  <script is:inline src="/assets/js/course.js"></script>
+
+
+
+</BaseLayout>

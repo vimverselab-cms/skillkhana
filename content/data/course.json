@@ -1,0 +1,12 @@
+{
+  "text1": "Keep exploring",
+  "text2": "Related",
+  "text3": "courses",
+  "link1": {
+    "text": "All courses",
+    "href": "/#courses",
+    "target": null,
+    "rel": null,
+    "title": null
+  }
+}

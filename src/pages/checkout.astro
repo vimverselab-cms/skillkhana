@@ -1,0 +1,199 @@
+---
+// Migrated from checkout.html. Texts, links and images live in content/data/checkout.json.
+import data from '../../content/data/checkout.json';
+import { createCms } from '../cms/attrs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const cms = createCms(data);
+---
+
+<BaseLayout
+  file="content/data/checkout.json"
+  theme={{
+    lang: "en",
+    htmlAttrs: {},
+    bodyAttrs: {},
+    styles: ["https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap","/assets/css/style.css","/theme-bridge.css"],
+  }}
+>
+  <Fragment slot="head">
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline>
+    tailwind.config = { corePlugins: { preflight: false } };
+  </script>
+    <script is:inline src="https://unpkg.com/lucide@latest"></script>
+  </Fragment>
+
+
+  <div id="site-nav"></div>
+
+  
+  <section class="shell" id="checkoutEmpty" style="display:none;">
+    <div class="checkout-empty">
+      <div class="icon-ring"><i data-lucide="shopping-bag"></i></div>
+      <h1 {...cms.field('text1', 'text')}>{cms.text('text1')}</h1>
+      <p {...cms.field('text2', 'text')}>{cms.text('text2')}</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <a {...cms.field('link1', 'link', { class: "btn btn-primary" })}><i data-lucide="compass"></i><span data-cms-text>{cms.text('link1.text')}</span></a>
+        <a {...cms.field('link2', 'link', { class: "btn btn-ghost" })}><i data-lucide="home"></i><span data-cms-text>{cms.text('link2.text')}</span></a>
+      </div>
+    </div>
+  </section>
+
+  
+  <div id="checkoutContent" style="display:none;">
+
+    <div class="shell page-head">
+      <div class="breadcrumb" style="padding-top:0;margin-bottom:14px;">
+        <a {...cms.field('link3', 'link')}><span data-cms-text>{cms.text('link3.text')}</span></a><i data-lucide="chevron-right"></i>
+        <a {...cms.field('link4', 'link')}><span data-cms-text>{cms.text('link4.text')}</span></a><i data-lucide="chevron-right"></i>
+        <span {...cms.field('text3', 'text', { class: "current" })}>{cms.text('text3')}</span>
+      </div>
+      <span class="eyebrow"><i data-lucide="clipboard-check"></i><span {...cms.field('text4', 'text')}>{cms.text('text4')}</span></span>
+      <h1><span {...cms.field('text5', 'text')}>{cms.text('text5')}</span> <span {...cms.field('text6', 'text', { class: "text-gradient" })}>{cms.text('text6')}</span></h1>
+      <p {...cms.field('text7', 'text')}>{cms.text('text7')}</p>
+    </div>
+
+    <div class="shell checkout-grid">
+
+      
+      <form class="panel" id="studentForm" novalidate="">
+        <div class="panel-head">
+          <i data-lucide="user-round"></i>
+          <h2 {...cms.field('text8', 'text')}>{cms.text('text8')}</h2>
+          <span {...cms.field('text9', 'text', { class: "panel-hint" })}>{cms.text('text9')}</span>
+        </div>
+
+        <div class="panel-body">
+          <div class="form-grid">
+
+            <div class="field">
+              <label for="f-name"><span {...cms.field('text10', 'text')}>{cms.text('text10')}</span> <span class="req">*</span></label>
+              <input id="f-name" name="name" type="text" placeholder="e.g. Rakib Hossain" autocomplete="name" required="" />
+              <span class="err"><i data-lucide="alert-circle"></i><span></span></span>
+            </div>
+
+            <div class="field">
+              <label for="f-whatsapp"><span {...cms.field('text11', 'text')}>{cms.text('text11')}</span> <span class="req">*</span></label>
+              <input id="f-whatsapp" name="whatsapp" type="tel" inputmode="numeric" placeholder="01712345678" autocomplete="tel" required="" />
+              <span class="err"><i data-lucide="alert-circle"></i><span></span></span>
+            </div>
+
+            <div class="field full">
+              <label for="f-email"><span {...cms.field('text12', 'text')}>{cms.text('text12')}</span> <span {...cms.field('text13', 'text', { class: "opt" })}>{cms.text('text13')}</span></label>
+              <input id="f-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" />
+              <span class="err"><i data-lucide="alert-circle"></i><span></span></span>
+            </div>
+
+            <div id="batchFields" class="full" style="display:contents;"></div>
+
+            <div class="field full">
+              <label for="f-note"><span {...cms.field('text14', 'text')}>{cms.text('text14')}</span> <span {...cms.field('text15', 'text', { class: "opt" })}>{cms.text('text15')}</span></label>
+              <textarea id="f-note" name="note" rows="3" placeholder="Anything we should know? Preferred class time, questions about the course, invoice needed…"></textarea>
+              <span {...cms.field('text16', 'text', { class: "field-hint" })}>{cms.text('text16')}</span>
+            </div>
+
+          </div>
+
+          <div class="form-foot">
+            <span class="saved-note" id="savedNote" style="display:none;">
+              <i data-lucide="check-circle-2"></i><span {...cms.field('text17', 'text')}>{cms.text('text17')}</span> </span>
+            <button type="button" id="clearSaved" {...cms.field('text18', 'text', { class: "link-btn" })}>{cms.text('text18')}</button>
+          </div>
+        </div>
+      </form>
+
+      
+      <aside class="panel summary-panel">
+        <div class="panel-head">
+          <i data-lucide="receipt-text"></i>
+          <h2 {...cms.field('text19', 'text')}>{cms.text('text19')}</h2>
+        </div>
+
+        <div class="panel-body">
+          <div class="summary-items" id="summaryItems"></div>
+          <div class="summary-total" id="summaryTotals"></div>
+
+          <div class="pay-note">
+            <i data-lucide="info"></i>
+            <span id="paymentNoteText" {...cms.field('text20', 'text')}>{cms.text('text20')}</span>
+          </div>
+
+          <div class="summary-actions">
+            <button type="button" class="btn btn-wa btn-lg btn-block" id="submitBtn">
+              <i data-lucide="message-circle"></i><span {...cms.field('text21', 'text')}>{cms.text('text21')}</span> </button>
+            <a {...cms.field('link5', 'link', { class: "btn btn-ghost btn-block" })}><i data-lucide="plus"></i><span data-cms-text>{cms.text('link5.text')}</span></a>
+          </div>
+
+          <div class="secure-note">
+            <i data-lucide="lock"></i> <span {...cms.field('text22', 'text')}>{cms.text('text22')}</span> </div>
+        </div>
+      </aside>
+    </div>
+
+    
+    <div class="shell" style="padding-bottom:60px;">
+      <details class="panel" style="padding:0;">
+        <summary style="cursor:pointer;padding:16px 20px;font-family:var(--font-display);font-size:13.5px;font-weight:700;color:#b3bfd9;list-style:none;display:flex;align-items:center;gap:9px;">
+          <i data-lucide="eye"></i><span {...cms.field('text23', 'text')}>{cms.text('text23')}</span> </summary>
+        <pre id="waPreview" style="margin:0;padding:0 20px 20px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.7;color:#9aa6c4;white-space:pre-wrap;word-break:break-word;"></pre>
+      </details>
+    </div>
+  </div>
+
+  
+  <section class="success-screen shell" id="successScreen">
+    <div class="success-card">
+      <div class="success-icon"><i data-lucide="check"></i></div>
+      <h1 {...cms.field('text24', 'text')}>{cms.text('text24')}</h1>
+      <p> <span {...cms.field('text25', 'text')}>{cms.text('text25')}</span><span id="successName"></span> <span {...cms.field('text26', 'text')}>{cms.text('text26')}</span> <strong id="successTotal">—</strong> <span {...cms.field('text27', 'text')}>{cms.text('text27')}</span> </p>
+
+      <div class="next-steps">
+        <div class="next-step">
+          <span {...cms.field('text28', 'text', { class: "num" })}>{cms.text('text28')}</span>
+          <div><b {...cms.field('text29', 'text')}>{cms.text('text29')}</b><span {...cms.field('text30', 'text')}>{cms.text('text30')}</span></div>
+        </div>
+        <div class="next-step">
+          <span {...cms.field('text31', 'text', { class: "num" })}>{cms.text('text31')}</span>
+          <div><b {...cms.field('text32', 'text')}>{cms.text('text32')}</b><span {...cms.field('text33', 'text')}>{cms.text('text33')}</span></div>
+        </div>
+        <div class="next-step">
+          <span {...cms.field('text34', 'text', { class: "num" })}>{cms.text('text34')}</span>
+          <div><b {...cms.field('text35', 'text')}>{cms.text('text35')}</b><span {...cms.field('text36', 'text')}>{cms.text('text36')}</span></div>
+        </div>
+      </div>
+
+      <div class="success-actions">
+        <a id="successWaLink" {...cms.field('link6', 'link', { class: "btn btn-wa btn-lg" })}>
+          <i data-lucide="message-circle"></i><span data-cms-text>{cms.text('link6.text')}</span> </a>
+        <a {...cms.field('link7', 'link', { class: "btn btn-ghost btn-lg" })}><i data-lucide="compass"></i><span data-cms-text>{cms.text('link7.text')}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script is:inline src="/assets/js/config.js"></script>
+  <script is:inline src="/assets/js/courses.js"></script>
+  <script is:inline src="/assets/js/cart.js"></script>
+  <script is:inline src="/assets/js/app.js"></script>
+  <script is:inline src="/assets/js/checkout.js"></script>
+  <script is:inline>
+    document.addEventListener("DOMContentLoaded", function () {
+      var btn = document.getElementById("submitBtn");
+      var form = document.getElementById("studentForm");
+      if (btn && form) {
+        btn.addEventListener("click", function () {
+          if (typeof form.requestSubmit === "function") form.requestSubmit();
+          else form.dispatchEvent(new Event("submit", { cancelable: true }));
+        });
+      }
+      var noteEl = document.getElementById("paymentNoteText");
+      if (noteEl && window.CONFIG) noteEl.textContent = CONFIG.paymentNote;
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+
+</BaseLayout>
